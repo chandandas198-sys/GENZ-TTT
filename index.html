@@ -1,4 +1,4 @@
-[28-12-2026 20:33] Dipayan Das: `html
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -126,7 +126,8 @@
             gap: 12px;
             align-items: center;
         }
-[28-12-2026 20:33] Dipayan Das: .econ-pill {
+
+        .econ-pill {
             display: flex;
             align-items: center;
             gap: 5px;
@@ -240,7 +241,7 @@
         body.theme-chalkboard {
             --bg: #1f3327;
             --surface: #274031;
-[28-12-2026 20:33] Dipayan Das: --surface-hover: #32523f;
+            --surface-hover: #32523f;
             --text: #fefce8;
             --text-muted: #bbf7d0;
             --x-color: #fef08a;
@@ -384,7 +385,8 @@
             border-color: rgba(255, 255, 255, 0.25);
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         }
-[28-12-2026 20:33] Dipayan Das: /* Status Banner */
+
+        /* Status Banner */
         .status-bar {
             display: flex;
             align-items: center;
@@ -514,7 +516,8 @@
             height: 62%;
             animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
         }
-[28-12-2026 20:33] Dipayan Das: /* Warning pulse for the oldest mark about to vanish */
+
+        /* Warning pulse for the oldest mark about to vanish */
         .cell.vanishing-next {
             border-color: rgba(250, 204, 21, 0.5);
             box-shadow: inset 0 0 16px rgba(250, 204, 21, 0.15);
@@ -648,7 +651,8 @@
             <h1>Vanishing Tic-Tac-Toe</h1>
             <div class="subtitle">Phase 2 • Skins, Coins, Streak & Power-Ups</div>
         </header>
-[28-12-2026 20:33] Dipayan Das: <!-- Coins, Win Streak & Skin Shop Bar -->
+
+        <!-- Coins, Win Streak & Skin Shop Bar -->
         <div class="economy-bar">
             <div class="econ-stats">
                 <div class="econ-pill">🪙 <span id="coinCount">0</span></div>
@@ -717,7 +721,7 @@
     </div>
 
     <!-- Online Multiplayer Modal -->
-[28-12-2026 20:33] Dipayan Das: <div id="onlineModal" class="modal-overlay" onclick="if(event.target===this) closeOnlineModal()">
+    <div id="onlineModal" class="modal-overlay" onclick="if(event.target===this) closeOnlineModal()">
         <div class="modal-card">
             <div class="modal-header">
                 <span>🌐 Play Online</span>
@@ -793,13 +797,13 @@
             X: `<svg class="mark" viewBox="0 0 100 100" fill="none" stroke="var(--x-color)" stroke-width="14" stroke-linecap="round">
                     <line x1="22" y1="22" x2="78" y2="78"/>
                     <line x1="78" y1="22" x2="22" y2="78"/>
-[28-12-2026 20:33] Dipayan Das: </svg>,
-            O: <svg class="mark" viewBox="0 0 100 100" fill="none" stroke="var(--o-color)" stroke-width="14">
+                </svg>`,
+            O: `<svg class="mark" viewBox="0 0 100 100" fill="none" stroke="var(--o-color)" stroke-width="14">
                     <circle cx="50" cy="50" r="30"/>
-                </svg>,
-            shieldSmall: <svg class="shield-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
-            soundOn: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>,
-            soundOff: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+                </svg>`,
+            shieldSmall: `<svg class="shield-badge" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+            soundOn: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+            soundOff: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
         };
 
         /* =========================================================
@@ -854,7 +858,7 @@
 
         function applySkin(skinId) {
             saveData.equippedSkin = skinId;
-            document.body.className = theme-${skinId}`;
+            document.body.className = `theme-${skinId}`;
             persistSave();
         }
 
@@ -877,18 +881,18 @@
             list.innerHTML = '';
             SKINS.forEach(skin => {
                 const owned = saveData.ownedSkins.includes(skin.id);
-[28-12-2026 20:33] Dipayan Das: const equipped = saveData.equippedSkin === skin.id;
+                const equipped = saveData.equippedSkin === skin.id;
                 const row = document.createElement('div');
                 row.className = 'skin-item';
-                row.innerHTML = 
+                row.innerHTML = `
                     <div class="skin-info">
                         <span class="skin-name">${skin.name}</span>
                         <span class="skin-desc">${skin.desc}</span>
                     </div>
                     <button class="skin-btn ${equipped ? 'equipped' : owned ? 'equip' : 'buy'}" onclick="handleSkinAction('${skin.id}')">
-                        ${equipped ? 'Equipped' : owned ? 'Equip' : 🪙 ${skin.price}}
+                        ${equipped ? 'Equipped' : owned ? 'Equip' : `🪙 ${skin.price}`}
                     </button>
-                ;
+                `;
                 list.appendChild(row);
             });
         }
@@ -905,7 +909,7 @@
                 applySkin(skinId);
                 sfx.win();
             } else {
-                toastEl.textContent = Need ${skin.price - saveData.coins} more coins to unlock ${skin.name}!;
+                toastEl.textContent = `Need ${skin.price - saveData.coins} more coins to unlock ${skin.name}!`;
             }
             renderShop();
         }
@@ -949,22 +953,22 @@
 
             // Must have at least one of their own marks to shield
             if (history[currentPlayer].length === 0) {
-                toastEl.textContent = Place a mark first before using your Shield!;
+                toastEl.textContent = `Place a mark first before using your Shield!`;
                 return;
             }
 
             shieldTargeting = !shieldTargeting;
             if (shieldTargeting) {
-                toastEl.textContent = Tap one of your ${currentPlayer} marks to Shield it from vanishing!;
+                toastEl.textContent = `Tap one of your ${currentPlayer} marks to Shield it from vanishing!`;
             } else {
-                toastEl.textContent = Shield cancelled.;
+                toastEl.textContent = `Shield cancelled.`;
             }
             render();
         }
 
         function resetGame() {
             board = Array(9).fill(null);
-[28-12-2026 20:33] Dipayan Das: history = { X: [], O: [] };
+            history = { X: [], O: [] };
             shields = { X: 1, O: 1 };
             shieldedCell = null;
             shieldTargeting = false;
@@ -1004,7 +1008,7 @@
         function handleCellClick(idx) {
             if (gameOver || aiThinking) return;
             if (opponentMode === 'online' && currentPlayer !== myRole) {
-                toastEl.textContent = Waiting for opponent (${currentPlayer}) to move...;
+                toastEl.textContent = `Waiting for opponent (${currentPlayer}) to move...`;
                 return;
             }
 
@@ -1015,11 +1019,11 @@
                     shields[currentPlayer]--;
                     shieldTargeting = false;
                     sfx.shield();
-                    toastEl.textContent = ${currentPlayer} shielded a tile! It cannot vanish.;
+                    toastEl.textContent = `${currentPlayer} shielded a tile! It cannot vanish.`;
                     if (opponentMode === 'online') syncOnlineState();
                     render();
                 } else {
-                    toastEl.textContent = Pick one of your own ${currentPlayer} marks to shield.;
+                    toastEl.textContent = `Pick one of your own ${currentPlayer} marks to shield.`;
                 }
                 return;
             }
@@ -1049,7 +1053,7 @@
             if (result) {
                 gameOver = true;
                 winningLine = result.line;
-                statusText.textContent = ${result.winner} Wins!;
+                statusText.textContent = `${result.winner} Wins!`;
                 if (opponentMode !== '2p') {
                     if (result.winner === 'X') {
                         const bonus = opponentMode === 'ai-hard' ? 25 : 10;
@@ -1057,11 +1061,11 @@
                         const reward = bonus + Math.min(saveData.streak * 5, 25);
                         saveData.coins += reward;
                         persistSave();
-                        toastEl.textContent = Victory! +${reward} coins (Streak: ${saveData.streak});
-[28-12-2026 20:33] Dipayan Das: } else {
+                        toastEl.textContent = `Victory! +${reward} coins (Streak: ${saveData.streak})`;
+                    } else {
                         saveData.streak = 0;
                         persistSave();
-                        toastEl.textContent = AI won! Streak reset. Try again!;
+                        toastEl.textContent = `AI won! Streak reset. Try again!`;
                     }
                 } else {
                     toastEl.textContent = 'Awesome match! Hit New Match to play again.';
@@ -1074,7 +1078,7 @@
             // Check draw (only possible in Classic Mode)
             if (ruleMode === 'classic' && board.every(c => c !== null)) {
                 gameOver = true;
-                statusText.textContent = It's a Draw!;
+                statusText.textContent = `It's a Draw!`;
                 toastEl.textContent = 'Board full! Try Vanishing Mode for no draws.';
                 sfx.draw();
                 render();
@@ -1149,14 +1153,14 @@
             // Update turn banner
             if (!gameOver) {
                 if (opponentMode === 'online') {
-                    statusText.textContent = currentPlayer === myRole ? Your Turn (${myRole}) : Opponent's Turn (${currentPlayer});
-[28-12-2026 20:33] Dipayan Das: } else {
+                    statusText.textContent = currentPlayer === myRole ? `Your Turn (${myRole})` : `Opponent's Turn (${currentPlayer})`;
+                } else {
                     statusText.textContent = (opponentMode !== '2p' && currentPlayer === 'O')
-                        ? AI is thinking...
-                        : ${currentPlayer}'s Turn;
+                        ? `AI is thinking...`
+                        : `${currentPlayer}'s Turn`;
                 }
             }
-            turnDot.className = dot ${currentPlayer === 'O' ? 'o' : ''};
+            turnDot.className = `dot ${currentPlayer === 'O' ? 'o' : ''}`;
 
             // Update shield button
             const isMyTurnOnline = opponentMode !== 'online' || currentPlayer === myRole;
@@ -1165,7 +1169,7 @@
             shieldBtn.classList.toggle('active', shieldTargeting);
             shieldLabel.textContent = shieldTargeting
                 ? 'Tap a Mark...'
-                : Shield (${shields[currentPlayer]});
+                : `Shield (${shields[currentPlayer]})`;
 
             // Board shield targeting class
             boardEl.classList.toggle('shield-mode', shieldTargeting);
@@ -1187,7 +1191,7 @@
                 if (cellVal) html += ICONS[cellVal];
                 if (idx === shieldedCell) html += ICONS.shieldSmall;
                 if (idx === vanishWarnIdx && idx !== shieldedCell) {
-                    html += <span class="vanish-badge">Next</span>;
+                    html += `<span class="vanish-badge">Next</span>`;
                 }
                 cell.innerHTML = html;
                 cell.addEventListener('click', () => handleCellClick(idx));
@@ -1207,8 +1211,8 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const appId = typeof app_id !== 'undefined' ? app_id : 'vttt-app';
-        const firebaseConfig = typeof firebase_config !== 'undefined' ? JSON.parse(firebase_config) : null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'vttt-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
         let db = null, auth = null, user = null;
 
         window.roomId = null;
@@ -1223,7 +1227,7 @@
                 auth = getAuth(app);
             }
             if (!user) {
-                if (typeof initial_auth_token !== 'undefined' && initial_auth_token) {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     const cred = await signInWithCustomToken(auth, __initial_auth_token);
                     user = cred.user;
                 } else {
@@ -1238,7 +1242,8 @@
             document.getElementById('onlineModalMsg').textContent = '';
             document.getElementById('onlineModal').classList.add('open');
         };
-[28-12-2026 20:33] Dipayan Das: window.closeOnlineModal = () => {
+
+        window.closeOnlineModal = () => {
             document.getElementById('onlineModal').classList.remove('open');
         };
 
@@ -1267,7 +1272,7 @@
                 subscribeToRoom(ref, code);
                 closeOnlineModal();
                 setOpponent('online');
-                toastEl.textContent = Room ${code} created! Share it with a friend.;
+                toastEl.textContent = `Room ${code} created! Share it with a friend.`;
             } catch (err) {
                 msgEl.textContent = 'Could not create room. Try again.';
                 console.error(err);
@@ -1291,7 +1296,7 @@
                 subscribeToRoom(ref, code);
                 closeOnlineModal();
                 setOpponent('online');
-                toastEl.textContent = Joined room ${code} as O!;
+                toastEl.textContent = `Joined room ${code} as O!`;
             } catch (err) {
                 msgEl.textContent = 'Could not join room.';
                 console.error(err);
@@ -1301,13 +1306,13 @@
         function subscribeToRoom(ref, code) {
             if (window.roomUnsub) window.roomUnsub();
             document.getElementById('onlineBar').style.display = 'flex';
-            document.getElementById('onlineStatus').textContent = Room: ${code} (You: ${window.myRole});
+            document.getElementById('onlineStatus').textContent = `Room: ${code} (You: ${window.myRole})`;
 
             window.roomUnsub = onSnapshot(ref, (snap) => {
                 if (!snap.exists()) return;
                 const d = snap.data();
                 board = JSON.parse(d.board);
-                history = { X: d.historyX  [], O: d.historyO  [] };
+                history = { X: d.historyX || [], O: d.historyO || [] };
                 shields = { X: d.shieldsX ?? 1, O: d.shieldsO ?? 1 };
                 shieldedCell = d.shieldedCell ?? null;
                 currentPlayer = d.currentPlayer || 'X';
@@ -1316,13 +1321,14 @@
                 ruleMode = d.ruleMode || ruleMode;
                 if (gameOver && winningLine.length) {
                     const winner = board[winningLine[0]];
-                    statusText.textContent = winner === window.myRole ? 'You Win! 🎉' : ${winner} Wins!;
+                    statusText.textContent = winner === window.myRole ? 'You Win! 🎉' : `${winner} Wins!`;
                 }
                 render();
             }, (err) => console.error('Room sync error:', err));
         }
-[28-12-2026 20:33] Dipayan Das: window.syncOnlineState = async () => {
-            if (!db  !user  !window.roomId) return;
+
+        window.syncOnlineState = async () => {
+            if (!db || !user || !window.roomId) return;
             try {
                 const ref = doc(db, 'artifacts', appId, 'public', 'data', 'vttt_rooms', window.roomId);
                 await updateDoc(ref, {
@@ -1352,4 +1358,4 @@
     </script>
 </body>
 </html>
-`
+```
